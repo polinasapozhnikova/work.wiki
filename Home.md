@@ -1,30 +1,22 @@
-{
-    "surfreport": [
-        {
-            "beach": "Santa Cruz",
-            "monday": {
-                "1pm": {
-                    "tide": 5,
-                    "wind": 15,
-                    "watertemp": 80,
-                    "surfheight": 5,
-                    "recommendation": "Go surfing!"
-                },
-                "2pm": {
-                    "tide": -1,
-                    "wind": 1,
-                    "watertemp": 50,
-                    "surfheight": 3,
-                    "recommendation": "Surfing conditions are okay, not great."
-                },
-                "3pm": {
-                    "tide": -1,
-                    "wind": 10,
-                    "watertemp": 65,
-                    "surfheight": 1,
-                    "recommendation": "Not a good day for surfing."
-                }
-            }
-        }
-    ]
+<!DOCTYPE html>
+<head>
+<script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+<script>
+var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://api.openweathermap.org/surfreport/25&days=1",
+  "method": "GET"
 }
+
+$.ajax(settings).done(function (response) {
+  console.log(response);
+  $("#surfheight").append(response.surfreport.conditions);
+});
+</script>
+</head>
+<body>
+<h2>Surf Height</h2>
+<div id="surfheight"></div>
+</body>
+</html>
